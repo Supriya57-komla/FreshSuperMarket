@@ -202,7 +202,7 @@ export default function CategoryPage() {
         {/* ================= PRODUCT GRID ================= */}
         <main className="flex-1">
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {filteredProducts.map(product => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -229,7 +229,7 @@ export default function CategoryPage() {
               {/* Recommendations Shelf in Fallback */}
               <div className="pt-8 border-t border-gray-100 dark:border-slate-700 text-left">
                 <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-4">You might be interested in these featured items:</h3>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 min-[400px]:grid-cols-2 gap-4">
                   {recommendedFallback.slice(0, 2).map(p => (
                     <ProductCard key={p.id} product={p} />
                   ))}

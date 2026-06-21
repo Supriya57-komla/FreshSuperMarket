@@ -93,10 +93,10 @@ export default function Home() {
             }`}
           >
             {/* Banner Content Container */}
-            <div className={`w-full h-full bg-gradient-to-r ${slide.bgColor} ${slide.textColor} flex flex-col md:flex-row items-center justify-between px-8 md:px-16 lg:px-24 py-8 gap-6`}>
+            <div className={`w-full h-full bg-gradient-to-r ${slide.bgColor} ${slide.textColor} flex flex-col md:flex-row items-center justify-between px-8 md:px-16 lg:px-24 py-8 gap-6 relative`}>
               
               {/* Text Area */}
-              <div className="flex-1 max-w-xl text-left space-y-3 md:space-y-4">
+              <div className="flex-1 max-w-xl text-left space-y-3 md:space-y-4 z-10">
                 <span className="inline-block px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-amazon-yellow bg-amazon-blue/50 rounded-full">
                   Featured Promotion
                 </span>
@@ -121,7 +121,7 @@ export default function Home() {
               </div>
 
               {/* Image Area */}
-              <div className="w-full md:w-1/2 max-w-xs md:max-w-md h-full shrink-0 flex items-center justify-center">
+              <div className="absolute right-0 top-0 bottom-0 md:relative w-1/2 md:w-1/2 max-w-[200px] sm:max-w-xs md:max-w-md h-full shrink-0 flex items-center justify-center opacity-25 sm:opacity-40 md:opacity-100 pointer-events-none md:pointer-events-auto">
                 <img 
                   src={slide.image} 
                   alt={slide.title}
@@ -205,7 +205,7 @@ export default function Home() {
                 <ArrowRight size={14} />
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {deals.map(p => (
                 <ProductCard key={p.id} product={p} />
               ))}
@@ -220,7 +220,7 @@ export default function Home() {
               Recommended for You
             </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {recommendations.map(p => (
               <ProductCard key={p.id} product={p} />
             ))}
@@ -233,7 +233,7 @@ export default function Home() {
             <h2 className="text-xl font-bold font-outfit text-gray-900 dark:text-white">
               Recently Viewed Products
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {recentlyViewedProducts.map(p => (
                 <ProductCard key={p.id} product={p} />
               ))}

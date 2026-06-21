@@ -442,7 +442,7 @@ export default function ProductDetails() {
             <h2 className="text-xl font-bold font-outfit text-gray-900 dark:text-white">
               Customers Also Purchased
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {recommendedList.map(p => (
                 <ProductCard key={p.id} product={p} />
               ))}
