@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap Foods — Sign In</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e36;
+            --primary-hover: #e04822;
+            --primary-gradient: linear-gradient(135deg, #ff5e36 0%, #f43f5e 100%);
+            --accent: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #0d0914 0%, #230d21 40%, #1a102f 75%, #09131a 100%);
+            --card-bg: rgba(26, 20, 39, 0.75);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #a1a1aa;
+            --input-bg: rgba(15, 11, 25, 0.65);
+            --success: #10b981;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 94, 54, 0.18);
+            border-radius: 50%;
+            filter: blur(90px);
+            top: -50px;
+            left: -60px;
+            z-index: -1;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #f43f5e 50%, #ff5e36 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .alert-banner {
+            padding: 0.75rem 1rem;
+            border-radius: 14px;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .alert-error {
+            background: rgba(244, 63, 94, 0.15);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            color: #f87171;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.85rem 1.1rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 94, 54, 0.2);
+        }
+
+        .btn {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 0.95rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1rem;
+            box-shadow: 0 10px 20px rgba(255, 94, 54, 0.25);
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 25px rgba(255, 94, 54, 0.35);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-text a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="header">
+            <h1>Welcome Back 🔥</h1>
+            <p>Sign in to your Tap Foods account</p>
+        </div>
+
+        <div id="alert-banner" class="alert-banner">
+            <span style="font-size: 1.1rem; margin-right: 0.25rem;">&#9888;</span>
+            <span id="alert-message"></span>
+        </div>
+
+        <form action="login" method="POST">
+            <div class="form-group">
+                <label for="usernameOrEmail">Username or Email</label>
+                <input type="text" name="usernameOrEmail" id="usernameOrEmail" class="form-control" placeholder="e.g. johndoe or john@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" class="form-control" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn">Sign In</button>
+        </form>
+
+        <p class="footer-text">Don't have an account? <a href="register.html">Create one</a></p>
+    </div>
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('error') || urlParams.has('message')) {
+            const alertBanner = document.getElementById('alert-banner');
+            const alertMessage = document.getElementById('alert-message');
+            
+            alertBanner.style.display = 'flex';
+            
+            if (urlParams.has('error')) {
+                alertBanner.className = 'alert-banner alert-error';
+                const errorCode = urlParams.get('error');
+                if (errorCode === 'invalid_credentials') {
+                    alertMessage.textContent = 'Invalid email or password. Please try again.';
+                } else if (errorCode === 'fields') {
+                    alertMessage.textContent = 'All fields are required.';
+                } else if (errorCode === 'unauthorized') {
+                    alertMessage.textContent = 'Please log in to access this page.';
+                } else {
+                    alertMessage.textContent = 'An unexpected error occurred. Please try again.';
+                }
+            } else if (urlParams.has('message')) {
+                alertBanner.className = 'alert-banner alert-success';
+                const msgCode = urlParams.get('message');
+                if (msgCode === 'logged_out') {
+                    alertMessage.textContent = 'You have successfully signed out.';
+                } else {
+                    alertMessage.textContent = decodeURIComponent(msgCode);
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

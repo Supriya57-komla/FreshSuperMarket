@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap Foods — Your Basket</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e36;
+            --primary-hover: #e04822;
+            --primary-gradient: linear-gradient(135deg, #ff5e36 0%, #f43f5e 100%);
+            --accent: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #0d0914 0%, #230d21 40%, #1a102f 75%, #09131a 100%);
+            --card-bg: rgba(26, 20, 39, 0.75);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #a1a1aa;
+            --input-bg: rgba(15, 11, 25, 0.65);
+            --success: #10b981;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 1rem;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .avatar-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .nav-btn {
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* Container & Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        .page-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f43f5e 50%, #ff5e36 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cart Items List */
+        .cart-items-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .cart-item-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: border-color 0.2s;
+        }
+
+        .cart-item-card:hover {
+            border-color: rgba(255, 94, 54, 0.4);
+        }
+
+        .cart-item-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 14px;
+            object-fit: cover;
+            background: #181124;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-restaurant {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 0.25rem;
+            gap: 0.5rem;
+        }
+
+        .btn-qty {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-qty:hover {
+            background: var(--primary);
+        }
+
+        .qty-val {
+            font-weight: 700;
+            font-size: 0.95rem;
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .item-total-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #fff;
+            min-width: 90px;
+            text-align: right;
+        }
+
+        .btn-remove {
+            background: transparent;
+            border: none;
+            color: #a1a1aa;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .btn-remove:hover {
+            color: var(--danger);
+        }
+
+        /* Order Summary Card */
+        .summary-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 1.75rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 1rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1.5rem;
+            box-shadow: 0 8px 20px rgba(255, 94, 54, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-checkout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 94, 54, 0.35);
+        }
+
+        .btn-clear {
+            width: 100%;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .btn-clear:hover {
+            color: var(--danger);
+            border-color: rgba(244, 63, 94, 0.3);
+        }
+
+        /* Empty Cart State */
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .empty-cart h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-cart p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .btn-explore {
+            display: inline-block;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 0.85rem 2rem;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s;
+        }
+
+        .btn-explore:hover {
+            transform: scale(1.03);
+        }
+
+        /* PROFILE MODAL OVERLAY */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(13, 9, 20, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-card {
+            background: rgba(26, 20, 39, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            width: 100%;
+            max-width: 480px;
+            padding: 2.25rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: var(--text-muted);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+
+        .profile-avatar-big {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .profile-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .profile-role-tag {
+            display: inline-block;
+            background: rgba(255, 94, 54, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(255, 94, 54, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-top: 0.35rem;
+        }
+
+        .profile-details-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .profile-field {
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.85rem 1.1rem;
+        }
+
+        .profile-field-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-field-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .btn-modal-logout {
+            width: 100%;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 0.85rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Spinner */
+        .loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 0;
+            grid-column: 1 / -1;
+        }
+
+        .spinner {
+            width: 45px;
+            height: 45px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="home.html" class="navbar-brand">
+            <span>Tap</span>Foods 🔥
+        </a>
+        <div class="nav-actions">
+            <div id="nav-user-widget">
+                <a href="index.html" style="color:#fff; text-decoration:none; font-weight:600;">Sign In</a>
+            </div>
+            <a href="orders.html" class="nav-btn">📋 Orders</a>
+            <a href="home.html" class="nav-btn">🍽️ Explore Menu</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <h2 class="page-title">Your Food Basket</h2>
+
+        <div id="cart-content" class="cart-layout">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading your selected items...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="modal-overlay" onclick="closeProfileModalOnOverlay(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            <div class="profile-header">
+                <div id="modal-avatar" class="profile-avatar-big">U</div>
+                <h3 id="modal-username" class="profile-name">User Account</h3>
+                <span id="modal-role" class="profile-role-tag">Customer</span>
+            </div>
+            <div class="profile-details-grid">
+                <div class="profile-field">
+                    <div class="profile-field-label">Email Address</div>
+                    <div id="modal-email" class="profile-field-value">user@example.com</div>
+                </div>
+                <div class="profile-field">
+                    <div class="profile-field-label">Saved Delivery Address</div>
+                    <div id="modal-address" class="profile-field-value">Address details</div>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn-modal-logout">Sign Out</button>
+        </div>
+    </div>
+
+    <script>
+        let currentProfile = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchUserProfile();
+            fetchCart();
+        });
+
+        function fetchUserProfile() {
+            fetch('/TapFoods/profile')
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        currentProfile = data;
+                        renderUserNavWidget(data);
+                    }
+                })
+                .catch(err => console.log('Profile fetch error:', err));
+        }
+
+        function renderUserNavWidget(user) {
+            const container = document.getElementById('nav-user-widget');
+            const initial = user.username ? user.username.charAt(0).toUpperCase() : 'U';
+            container.innerHTML = `
+                <div class="user-profile-btn" onclick="openProfileModal()">
+                    <div class="avatar-circle">${initial}</div>
+                    <span>${user.username}</span>
+                </div>
+            `;
+            document.getElementById('modal-avatar').textContent = initial;
+            document.getElementById('modal-username').textContent = user.username;
+            document.getElementById('modal-email').textContent = user.email;
+            document.getElementById('modal-address').textContent = user.address || 'No address saved.';
+            document.getElementById('modal-role').textContent = user.role || 'Customer';
+        }
+
+        function openProfileModal() {
+            if (currentProfile) document.getElementById('profile-modal').style.display = 'flex';
+            else window.location.href = 'index.html';
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+
+        function closeProfileModalOnOverlay(e) {
+            if (e.target.id === 'profile-modal') closeProfileModal();
+        }
+
+        function fetchCart() {
+            fetch('/TapFoods/cart')
+                .then(res => {
+                    if (res.status === 401) {
+                        window.location.href = 'index.html?error=unauthorized';
+                        throw new Error('Unauthorized');
+                    }
+                    if (!res.ok) throw new Error('Failed to load cart');
+                    return res.json();
+                })
+                .then(data => renderCart(data))
+                .catch(err => {
+                    console.error('Error fetching cart:', err);
+                    document.getElementById('cart-content').innerHTML = `
+                        <div class="empty-cart">
+                            <span class="empty-icon">⚠️</span>
+                            <h3>Unable to load cart</h3>
+                            <p>Please check your connection and try again.</p>
+                            <a href="home.html" class="btn-explore">Back to Home</a>
+                        </div>
+                    `;
+                });
+        }
+
+        function renderCart(cartData) {
+            const container = document.getElementById('cart-content');
+
+            if (!cartData || !cartData.items || cartData.items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        <span class="empty-icon">🛒</span>
+                        <h3>Your Cart is Empty</h3>
+                        <p>Looks like you haven't added any delicious meals yet.</p>
+                        <a href="home.html" class="btn-explore">Browse Restaurants</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const items = cartData.items;
+            const subtotal = cartData.grandTotal;
+            const deliveryFee = subtotal > 500 ? 0 : 40;
+            const tax = Math.round(subtotal * 0.05);
+            const grandTotal = subtotal + deliveryFee + tax;
+
+            let itemsHtml = '<div class="cart-items-container">';
+            items.forEach(item => {
+                itemsHtml += `
+                    <div class="cart-item-card">
+                        <img src="${item.imagePath || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop'}" alt="${item.itemName}" class="cart-item-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop'">
+                        <div class="cart-item-info">
+                            <h4 class="cart-item-title">${item.itemName}</h4>
+                            <p class="cart-item-restaurant">📍 ${item.restaurantName}</p>
+                            <span class="cart-item-price">₹${item.price.toFixed(2)}</span>
+                        </div>
+                        <div class="quantity-control">
+                            <button class="btn-qty" onclick="updateQuantity(${item.cartItemId}, ${item.quantity - 1})">-</button>
+                            <span class="qty-val">${item.quantity}</span>
+                            <button class="btn-qty" onclick="updateQuantity(${item.cartItemId}, ${item.quantity + 1})">+</button>
+                        </div>
+                        <div class="item-total-price">₹${item.itemTotal.toFixed(2)}</div>
+                        <button class="btn-remove" onclick="deleteItem(${item.cartItemId})" title="Remove item">🗑️</button>
+                    </div>
+                `;
+            });
+            itemsHtml += '</div>';
+
+            const summaryHtml = `
+                <div class="summary-card">
+                    <h3 class="summary-title">Bill Details</h3>
+                    <div class="summary-row">
+                        <span>Items Subtotal</span>
+                        <span>₹${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Charge</span>
+                        <span>${deliveryFee === 0 ? '<strong style="color:#34d399">FREE</strong>' : '₹' + deliveryFee.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes & GST (5%)</span>
+                        <span>₹${tax.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-total-row">
+                        <span>To Pay</span>
+                        <span>₹${grandTotal.toFixed(2)}</span>
+                    </div>
+                    <a href="checkout.html" class="btn-checkout">
+                        Proceed to Checkout ➔
+                    </a>
+                    <button onclick="clearCart()" class="btn-clear">Clear Entire Basket</button>
+                </div>
+            `;
+
+            container.innerHTML = itemsHtml + summaryHtml;
+        }
+
+        function updateQuantity(cartItemId, newQty) {
+            fetch('/TapFoods/cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'update', cartItemId: cartItemId, quantity: newQty })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') fetchCart();
+            })
+            .catch(err => console.error('Failed to update quantity:', err));
+        }
+
+        function deleteItem(cartItemId) {
+            fetch('/TapFoods/cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'delete', cartItemId: cartItemId })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') fetchCart();
+            })
+            .catch(err => console.error('Failed to delete item:', err));
+        }
+
+        function clearCart() {
+            if (!confirm('Are you sure you want to empty your food cart?')) return;
+
+            fetch('/TapFoods/cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'clear' })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') fetchCart();
+            })
+            .catch(err => console.error('Failed to clear cart:', err));
+        }
+
+        function logout() {
+            window.location.href = '/TapFoods/logout';
+        }
+    </script>
+</body>
+</html>

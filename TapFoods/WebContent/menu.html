@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap Foods — Restaurant Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e36;
+            --primary-hover: #e04822;
+            --primary-gradient: linear-gradient(135deg, #ff5e36 0%, #f43f5e 100%);
+            --accent: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #0d0914 0%, #230d21 40%, #1a102f 75%, #09131a 100%);
+            --card-bg: rgba(26, 20, 39, 0.75);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #a1a1aa;
+            --input-bg: rgba(15, 11, 25, 0.65);
+            --success: #10b981;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 1rem;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .avatar-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .nav-btn {
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .cart-badge {
+            background: rgba(255, 94, 54, 0.12);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Header Section */
+        .header-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem 1.5rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-link:hover { color: var(--primary); }
+
+        .restaurant-title-header {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #f43f5e 50%, #ff5e36 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Menu Grid */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Menu Card */
+        .menu-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 30px rgba(255, 94, 54, 0.15);
+            border-color: rgba(255, 94, 54, 0.4);
+        }
+
+        .menu-img-wrapper {
+            position: relative;
+            height: 190px;
+            overflow: hidden;
+            background: #181124;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover .menu-img {
+            transform: scale(1.08);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            backdrop-filter: blur(8px);
+            padding: 0.35rem 0.65rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-available {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-unavailable {
+            background: rgba(244, 63, 94, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .item-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .item-desc {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .item-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .btn-add {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(255, 94, 54, 0.25);
+        }
+
+        .btn-add:hover { transform: scale(1.03); }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            background: rgba(13, 9, 20, 0.95); backdrop-filter: blur(8px);
+            border: 1px solid var(--success); color: #34d399;
+            padding: 1rem 1.5rem; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            display: flex; align-items: center; gap: 0.75rem; z-index: 1000;
+            transform: translateY(150%); transition: transform 0.3s;
+        }
+        .toast.show { transform: translateY(0); }
+
+        /* USER PROFILE MODAL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 9, 20, 0.75); backdrop-filter: blur(10px);
+            z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .modal-card {
+            background: rgba(26, 20, 39, 0.95); border: 1px solid var(--border-color);
+            border-radius: 28px; width: 100%; max-width: 480px; padding: 2.25rem; position: relative;
+        }
+        .modal-close {
+            position: absolute; top: 1.25rem; right: 1.25rem; background: rgba(255, 255, 255, 0.06);
+            border: none; color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+        }
+        .profile-header { text-align: center; margin-bottom: 1.75rem; }
+        .profile-avatar-big {
+            width: 72px; height: 72px; border-radius: 50%; background: var(--primary-gradient); color: white;
+            display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;
+        }
+        .profile-name { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff; }
+        .profile-role-tag {
+            display: inline-block; background: rgba(255, 94, 54, 0.15); color: var(--primary);
+            border: 1px solid rgba(255, 94, 54, 0.3); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-top: 0.35rem;
+        }
+        .profile-details-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
+        .profile-field { background: rgba(15, 11, 25, 0.6); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.85rem 1.1rem; }
+        .profile-field-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .profile-field-value { font-size: 0.95rem; font-weight: 600; color: #fff; }
+        .btn-modal-logout { width: 100%; background: var(--danger); color: white; border: none; border-radius: 14px; padding: 0.85rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+
+        /* Spinner */
+        .loading-state {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 0; grid-column: 1 / -1;
+        }
+        .spinner {
+            width: 45px; height: 45px; border: 4px solid rgba(255, 255, 255, 0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <a href="home.html" class="navbar-brand">
+            <span>Tap</span>Foods 🔥
+        </a>
+        <div class="nav-actions">
+            <div id="nav-user-widget">
+                <a href="index.html" style="color:#fff; text-decoration:none; font-weight:600;">Sign In</a>
+            </div>
+            <a href="desserts.html" class="nav-btn">🍰 Desserts</a>
+            <a href="orders.html" class="nav-btn">📋 Orders</a>
+            <a href="cart.html" class="nav-btn cart-badge">
+                <span>🛒</span> Cart (<span id="cart-count">0</span>)
+            </a>
+        </div>
+    </header>
+
+    <!-- Header Section -->
+    <div class="header-section">
+        <a href="home.html" class="back-link">← Back to Restaurants</a>
+        <h2 id="restaurant-name-heading" class="restaurant-title-header">Restaurant Menu</h2>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div id="menu-grid" class="menu-grid">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading the chef's specials...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast alert -->
+    <div id="cart-toast" class="toast">
+        <span style="font-size: 1.25rem;">✓</span>
+        <span id="toast-message">Item added to your order!</span>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="modal-overlay" onclick="closeProfileModalOnOverlay(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            <div class="profile-header">
+                <div id="modal-avatar" class="profile-avatar-big">U</div>
+                <h3 id="modal-username" class="profile-name">User Account</h3>
+                <span id="modal-role" class="profile-role-tag">Customer</span>
+            </div>
+            <div class="profile-details-grid">
+                <div class="profile-field">
+                    <div class="profile-field-label">Email Address</div>
+                    <div id="modal-email" class="profile-field-value">user@example.com</div>
+                </div>
+                <div class="profile-field">
+                    <div class="profile-field-label">Saved Delivery Address</div>
+                    <div id="modal-address" class="profile-field-value">Address details</div>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn-modal-logout">Sign Out</button>
+        </div>
+    </div>
+
+    <script>
+        let currentProfile = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchUserProfile();
+            updateCartBadge();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const restaurantId = urlParams.get('restaurantId');
+            const name = urlParams.get('name');
+
+            if (name) {
+                document.getElementById('restaurant-name-heading').textContent = decodeURIComponent(name);
+                document.title = `Tap Foods — ${decodeURIComponent(name)}`;
+            }
+
+            if (restaurantId) {
+                fetchMenu(restaurantId);
+            } else {
+                showError('Missing restaurant parameter.');
+            }
+        });
+
+        function fetchUserProfile() {
+            fetch('/TapFoods/profile')
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        currentProfile = data;
+                        renderUserNavWidget(data);
+                    }
+                })
+                .catch(err => console.log('Profile fetch error:', err));
+        }
+
+        function renderUserNavWidget(user) {
+            const container = document.getElementById('nav-user-widget');
+            const initial = user.username ? user.username.charAt(0).toUpperCase() : 'U';
+            container.innerHTML = `
+                <div class="user-profile-btn" onclick="openProfileModal()">
+                    <div class="avatar-circle">${initial}</div>
+                    <span>${user.username}</span>
+                </div>
+            `;
+            document.getElementById('modal-avatar').textContent = initial;
+            document.getElementById('modal-username').textContent = user.username;
+            document.getElementById('modal-email').textContent = user.email;
+            document.getElementById('modal-address').textContent = user.address || 'No address saved.';
+            document.getElementById('modal-role').textContent = user.role || 'Customer';
+        }
+
+        function openProfileModal() {
+            if (currentProfile) document.getElementById('profile-modal').style.display = 'flex';
+            else window.location.href = 'index.html';
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+
+        function closeProfileModalOnOverlay(e) {
+            if (e.target.id === 'profile-modal') closeProfileModal();
+        }
+
+        function fetchMenu(restaurantId) {
+            fetch(`/TapFoods/menu?restaurantId=${restaurantId}`)
+                .then(response => {
+                    if (response.status === 401) {
+                        window.location.href = 'index.html?error=unauthorized';
+                        throw new Error('Unauthorized');
+                    }
+                    return response.json();
+                })
+                .then(data => renderMenu(data))
+                .catch(error => showError('Failed to load menu items. Please try again.'));
+        }
+
+        function renderMenu(menuItems) {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = '';
+
+            if (menuItems.length === 0) {
+                grid.innerHTML = `
+                    <div class="loading-state" style="grid-column: 1/-1;">
+                        <p>No menu items available for this restaurant.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            menuItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                
+                // Clicking card opens product detail page!
+                card.onclick = (e) => {
+                    if (e.target.tagName !== 'BUTTON') {
+                        window.location.href = `product.html?menuId=${item.menuId}`;
+                    }
+                };
+
+                const statusClass = item.isAvailable ? 'status-available' : 'status-unavailable';
+                const statusText = item.isAvailable ? 'In Stock' : 'Unavailable';
+                const buttonHtml = item.isAvailable 
+                    ? `<button class="btn-add" onclick="event.stopPropagation(); addToCart(${item.menuId}, '${item.itemName.replace(/'/g, "\\'")}')">Add to Cart</button>`
+                    : `<button class="btn-add" style="background:#475569;" disabled>Out of Stock</button>`;
+
+                card.innerHTML = `
+                    <div class="menu-img-wrapper">
+                        <img class="menu-img" src="${item.imagePath || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop'}" alt="${item.itemName}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop'">
+                        <div class="status-badge ${statusClass}">${statusText}</div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="item-name">${item.itemName}</h4>
+                        <p class="item-desc">${item.description || 'Delicately cooked with fresh ingredients, spices, and love.'}</p>
+                        <div class="card-footer">
+                            <span class="item-price">₹${item.price.toFixed(2)}</span>
+                            ${buttonHtml}
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function addToCart(menuId, itemName) {
+            fetch('/TapFoods/cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'add', menuId: menuId, quantity: 1 })
+            })
+            .then(res => {
+                if (res.status === 401) {
+                    window.location.href = 'index.html?error=unauthorized';
+                    return null;
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (data && data.status === 'success') {
+                    document.getElementById('cart-count').textContent = data.cartCount;
+                    const toast = document.getElementById('cart-toast');
+                    document.getElementById('toast-message').textContent = `"${itemName}" added to cart!`;
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 2500);
+                }
+            })
+            .catch(err => console.error('Error adding to cart:', err));
+        }
+
+        function updateCartBadge() {
+            fetch('/TapFoods/cart')
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.totalQuantity !== undefined) {
+                        document.getElementById('cart-count').textContent = data.totalQuantity;
+                    }
+                })
+                .catch(err => console.error('Failed to load cart count:', err));
+        }
+
+        function showError(message) {
+            document.getElementById('menu-grid').innerHTML = `
+                <div class="loading-state" style="grid-column: 1/-1;">
+                    <p style="color: #f43f5e;">⚠️ ${message}</p>
+                </div>
+            `;
+        }
+
+        function logout() {
+            window.location.href = '/TapFoods/logout';
+        }
+    </script>
+</body>
+</html>

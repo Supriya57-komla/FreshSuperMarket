@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap Foods — Dish Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e36;
+            --primary-hover: #e04822;
+            --primary-gradient: linear-gradient(135deg, #ff5e36 0%, #f43f5e 100%);
+            --accent: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #0d0914 0%, #230d21 40%, #1a102f 75%, #09131a 100%);
+            --card-bg: rgba(26, 20, 39, 0.75);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #a1a1aa;
+            --input-bg: rgba(15, 11, 25, 0.65);
+            --success: #10b981;
+            --danger: #f43f5e;
+            --star-color: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 1rem;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .avatar-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .nav-btn {
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .cart-badge {
+            background: rgba(255, 94, 54, 0.12);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* Product Detail Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 850px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            height: 380px;
+            background: #181124;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-img-wrapper:hover .product-img {
+            transform: scale(1.05);
+        }
+
+        .fav-heart-btn {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 5;
+        }
+
+        .fav-heart-btn.active {
+            color: var(--danger);
+            border-color: var(--danger);
+            background: rgba(244, 63, 94, 0.15);
+        }
+
+        .rating-chip {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 0.4rem 0.85rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--star-color);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Product Info Right Column */
+        .product-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-tags-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .restaurant-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 94, 54, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(255, 94, 54, 0.3);
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .diet-badge-veg {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .diet-badge-nonveg {
+            background: rgba(244, 63, 94, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            padding: 0.35rem 0.85rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .product-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+
+        .product-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.25rem;
+        }
+
+        .product-desc {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        /* Specs & Highlights */
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .spec-card {
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+        }
+
+        .spec-icon {
+            font-size: 1.25rem;
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+
+        .spec-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .spec-val {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Quantity & CTA */
+        .action-row {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-top: auto;
+        }
+
+        .quantity-picker {
+            display: flex;
+            align-items: center;
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 0.35rem 0.5rem;
+            gap: 0.75rem;
+        }
+
+        .btn-qty {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #fff;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-qty:hover {
+            background: var(--primary);
+        }
+
+        .qty-value {
+            font-weight: 800;
+            font-size: 1.1rem;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .btn-add-cart {
+            flex-grow: 1;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(255, 94, 54, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-add-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 94, 54, 0.4);
+        }
+
+        /* REVIEWS SECTION */
+        .reviews-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 32px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+        }
+
+        .reviews-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .reviews-summary {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .avg-rating-box {
+            text-align: center;
+        }
+
+        .avg-number {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--star-color);
+        }
+
+        .avg-stars {
+            color: var(--star-color);
+            font-size: 1.2rem;
+        }
+
+        .avg-count {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .review-card {
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.25rem;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .review-stars {
+            color: var(--star-color);
+            font-size: 0.9rem;
+        }
+
+        .review-body {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Review Form */
+        .add-review-box {
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+
+        .add-review-box h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(26, 20, 39, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.85rem 1.1rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            outline: none;
+            margin-bottom: 1rem;
+        }
+
+        .btn-submit-review {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem;
+            background: rgba(13, 9, 20, 0.95); backdrop-filter: blur(8px);
+            border: 1px solid var(--success); color: #34d399;
+            padding: 1rem 1.5rem; border-radius: 16px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            display: flex; align-items: center; gap: 0.75rem; z-index: 1000;
+            transform: translateY(150%); transition: transform 0.3s;
+        }
+        .toast.show { transform: translateY(0); }
+
+        /* USER PROFILE MODAL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 9, 20, 0.75); backdrop-filter: blur(10px);
+            z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .modal-card {
+            background: rgba(26, 20, 39, 0.95); border: 1px solid var(--border-color);
+            border-radius: 28px; width: 100%; max-width: 480px; padding: 2.25rem; position: relative;
+        }
+        .modal-close {
+            position: absolute; top: 1.25rem; right: 1.25rem; background: rgba(255, 255, 255, 0.06);
+            border: none; color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+        }
+        .profile-header { text-align: center; margin-bottom: 1.75rem; }
+        .profile-avatar-big {
+            width: 72px; height: 72px; border-radius: 50%; background: var(--primary-gradient); color: white;
+            display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;
+        }
+        .profile-name { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff; }
+        .profile-role-tag {
+            display: inline-block; background: rgba(255, 94, 54, 0.15); color: var(--primary);
+            border: 1px solid rgba(255, 94, 54, 0.3); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-top: 0.35rem;
+        }
+        .profile-details-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
+        .profile-field { background: rgba(15, 11, 25, 0.6); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.85rem 1.1rem; }
+        .profile-field-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .profile-field-value { font-size: 0.95rem; font-weight: 600; color: #fff; }
+        .btn-modal-logout { width: 100%; background: var(--danger); color: white; border: none; border-radius: 14px; padding: 0.85rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+
+        /* Spinner */
+        .loading-state {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 0; grid-column: 1 / -1;
+        }
+        .spinner {
+            width: 45px; height: 45px; border: 4px solid rgba(255, 255, 255, 0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="home.html" class="navbar-brand">
+            <span>Tap</span>Foods 🔥
+        </a>
+        <div class="nav-actions">
+            <div id="nav-user-widget">
+                <a href="index.html" style="color:#fff; text-decoration:none; font-weight:600;">Sign In</a>
+            </div>
+            <a href="desserts.html" class="nav-btn">🍰 Desserts</a>
+            <a href="orders.html" class="nav-btn">📋 Orders</a>
+            <a href="cart.html" class="nav-btn cart-badge">
+                <span>🛒</span> Cart (<span id="cart-count">0</span>)
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <a id="back-btn" href="home.html" class="back-link">← Back to Menu</a>
+
+        <div id="product-card-container">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Loading dish details...</p>
+            </div>
+        </div>
+
+        <!-- REVIEWS SECTION -->
+        <div id="reviews-section" class="reviews-container" style="display: none;">
+            <h3 class="reviews-title">Customer Reviews & Ratings</h3>
+
+            <div class="reviews-summary">
+                <div class="avg-rating-box">
+                    <div class="avg-number">4.9</div>
+                    <div class="avg-stars">★★★★★</div>
+                    <div class="avg-count">Based on 128 reviews</div>
+                </div>
+                <div style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                    ❤️ 98% of customers recommended this dish for its authentic flavor, portion size, and presentation.
+                </div>
+            </div>
+
+            <div id="reviews-list" class="reviews-list">
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">Ananya S.</span>
+                        <span class="review-stars">★★★★★</span>
+                    </div>
+                    <p class="review-body">Absolutely divine taste! Arrived piping hot in pristine packaging. Will definitely order again!</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <span class="review-author">Vikram R.</span>
+                        <span class="review-stars">★★★★★</span>
+                    </div>
+                    <p class="review-body">Generous portion, rich aroma, and perfect spices. Worth every single penny!</p>
+                </div>
+            </div>
+
+            <!-- Add Review Form -->
+            <div class="add-review-box">
+                <h4>Leave a Review</h4>
+                <textarea id="new-review-text" class="form-control" placeholder="Share your experience with this meal..." rows="3"></textarea>
+                <button onclick="submitReview()" class="btn-submit-review">Post Review</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast alert -->
+    <div id="cart-toast" class="toast">
+        <span style="font-size: 1.25rem;">✓</span>
+        <span id="toast-message">Item added to cart!</span>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="modal-overlay" onclick="closeProfileModalOnOverlay(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            <div class="profile-header">
+                <div id="modal-avatar" class="profile-avatar-big">U</div>
+                <h3 id="modal-username" class="profile-name">User Account</h3>
+                <span id="modal-role" class="profile-role-tag">Customer</span>
+            </div>
+            <div class="profile-details-grid">
+                <div class="profile-field">
+                    <div class="profile-field-label">Email Address</div>
+                    <div id="modal-email" class="profile-field-value">user@example.com</div>
+                </div>
+                <div class="profile-field">
+                    <div class="profile-field-label">Saved Delivery Address</div>
+                    <div id="modal-address" class="profile-field-value">Address details</div>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn-modal-logout">Sign Out</button>
+        </div>
+    </div>
+
+    <script>
+        let currentItem = null;
+        let selectedQty = 1;
+        let currentProfile = null;
+        let isFavorite = false;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchUserProfile();
+            updateCartBadge();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const menuId = urlParams.get('menuId');
+
+            if (menuId) {
+                fetchProductDetails(menuId);
+            } else {
+                window.location.href = 'home.html';
+            }
+        });
+
+        function fetchUserProfile() {
+            fetch('/TapFoods/profile')
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        currentProfile = data;
+                        renderUserNavWidget(data);
+                    }
+                })
+                .catch(err => console.log('Profile fetch error:', err));
+        }
+
+        function renderUserNavWidget(user) {
+            const container = document.getElementById('nav-user-widget');
+            const initial = user.username ? user.username.charAt(0).toUpperCase() : 'U';
+            container.innerHTML = `
+                <div class="user-profile-btn" onclick="openProfileModal()">
+                    <div class="avatar-circle">${initial}</div>
+                    <span>${user.username}</span>
+                </div>
+            `;
+            document.getElementById('modal-avatar').textContent = initial;
+            document.getElementById('modal-username').textContent = user.username;
+            document.getElementById('modal-email').textContent = user.email;
+            document.getElementById('modal-address').textContent = user.address || 'No address saved.';
+            document.getElementById('modal-role').textContent = user.role || 'Customer';
+        }
+
+        function openProfileModal() {
+            if (currentProfile) document.getElementById('profile-modal').style.display = 'flex';
+            else window.location.href = 'index.html';
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+
+        function closeProfileModalOnOverlay(e) {
+            if (e.target.id === 'profile-modal') closeProfileModal();
+        }
+
+        function fetchProductDetails(menuId) {
+            fetch(`/TapFoods/menu?menuId=${menuId}`)
+                .then(res => {
+                    if (res.status === 401) {
+                        window.location.href = 'index.html?error=unauthorized';
+                        throw new Error('Unauthorized');
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    if (data.error) throw new Error(data.error);
+                    currentItem = data;
+                    renderProduct(data);
+                })
+                .catch(err => {
+                    console.error('Error loading dish:', err);
+                    document.getElementById('product-card-container').innerHTML = `
+                        <div class="loading-state">
+                            <p style="color: #f43f5e;">⚠️ Unable to load dish details.</p>
+                        </div>
+                    `;
+                });
+        }
+
+        function isVegDish(name) {
+            if (!name) return true;
+            const n = name.toLowerCase();
+            return n.includes('paneer') || n.includes('veg') || n.includes('dosa') || 
+                   n.includes('lava') || n.includes('brownie') || n.includes('ice cream') || 
+                   n.includes('cake') || n.includes('fries') || n.includes('idli') || 
+                   n.includes('coffee') || n.includes('tukda') || n.includes('sweet');
+        }
+
+        function renderProduct(item) {
+            const container = document.getElementById('product-card-container');
+            document.title = `${item.itemName} — Tap Foods`;
+
+            if (item.restaurantId) {
+                document.getElementById('back-btn').href = `menu.html?restaurantId=${item.restaurantId}&name=${encodeURIComponent(item.restaurantName)}`;
+            }
+
+            const favs = JSON.parse(localStorage.getItem('favDishes') || '[]');
+            isFavorite = favs.includes(item.menuId);
+
+            const isVeg = isVegDish(item.itemName);
+            const dietBadge = isVeg 
+                ? `<span class="diet-badge-veg">🟢 Pure Veg</span>` 
+                : `<span class="diet-badge-nonveg">🔴 Non-Veg</span>`;
+
+            container.innerHTML = `
+                <div class="product-grid">
+                    <div class="product-img-wrapper">
+                        <button class="fav-heart-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite(${item.menuId})">
+                            ${isFavorite ? '❤️' : '🤍'}
+                        </button>
+
+                        <img src="${item.imagePath || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop'}" alt="${item.itemName}" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop'">
+                        
+                        <div class="rating-chip">
+                            <span>★</span> 4.9 (128 reviews)
+                        </div>
+                    </div>
+
+                    <div class="product-info">
+                        <div class="meta-tags-row">
+                            <div class="restaurant-badge">📍 ${item.restaurantName || 'Gourmet Partner'}</div>
+                            ${dietBadge}
+                        </div>
+
+                        <h1 class="product-title">${item.itemName}</h1>
+                        <div class="product-price">₹${item.price.toFixed(2)}</div>
+
+                        <p class="product-desc">
+                            ${item.description || 'Masterfully crafted by expert chefs using organic, hand-picked ingredients and traditional recipes.'}
+                        </p>
+
+                        <div class="specs-grid">
+                            <div class="spec-card">
+                                <span class="spec-icon">🕒</span>
+                                <span class="spec-label">Prep Time</span>
+                                <span class="spec-val">15 - 20 mins</span>
+                            </div>
+                            <div class="spec-card">
+                                <span class="spec-icon">🌶️</span>
+                                <span class="spec-label">Spice Level</span>
+                                <span class="spec-val">Medium Spice</span>
+                            </div>
+                            <div class="spec-card">
+                                <span class="spec-icon">🚚</span>
+                                <span class="spec-label">Delivery</span>
+                                <span class="spec-val">Express Free</span>
+                            </div>
+                        </div>
+
+                        <div class="action-row">
+                            <div class="quantity-picker">
+                                <button class="btn-qty" onclick="changeQty(-1)">-</button>
+                                <span id="qty-val" class="qty-value">1</span>
+                                <button class="btn-qty" onclick="changeQty(1)">+</button>
+                            </div>
+
+                            <button class="btn-add-cart" onclick="addToCart()">
+                                🛒 Add to Basket
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('reviews-section').style.display = 'block';
+        }
+
+        function toggleFavorite(menuId) {
+            let favs = JSON.parse(localStorage.getItem('favDishes') || '[]');
+            if (favs.includes(menuId)) {
+                favs = favs.filter(id => id !== menuId);
+                isFavorite = false;
+            } else {
+                favs.push(menuId);
+                isFavorite = true;
+            }
+            localStorage.setItem('favDishes', JSON.stringify(favs));
+            renderProduct(currentItem);
+        }
+
+        function changeQty(delta) {
+            selectedQty = Math.max(1, selectedQty + delta);
+            document.getElementById('qty-val').textContent = selectedQty;
+        }
+
+        function addToCart() {
+            if (!currentItem) return;
+
+            fetch('/TapFoods/cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'add', menuId: currentItem.menuId, quantity: selectedQty })
+            })
+            .then(res => {
+                if (res.status === 401) {
+                    window.location.href = 'index.html?error=unauthorized';
+                    return null;
+                }
+                return res.json();
+            })
+            .then(data => {
+                if (data && data.status === 'success') {
+                    document.getElementById('cart-count').textContent = data.cartCount;
+                    const toast = document.getElementById('cart-toast');
+                    document.getElementById('toast-message').textContent = `Added ${selectedQty} × "${currentItem.itemName}" to cart!`;
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 2500);
+                }
+            })
+            .catch(err => console.error('Error adding to cart:', err));
+        }
+
+        function submitReview() {
+            const txt = document.getElementById('new-review-text').value.trim();
+            if (!txt) return;
+
+            const list = document.getElementById('reviews-list');
+            const author = currentProfile ? currentProfile.username : 'User';
+            
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            card.innerHTML = `
+                <div class="review-header">
+                    <span class="review-author">${author}</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-body">${txt}</p>
+            `;
+            list.prepend(card);
+            document.getElementById('new-review-text').value = '';
+        }
+
+        function updateCartBadge() {
+            fetch('/TapFoods/cart')
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.totalQuantity !== undefined) {
+                        document.getElementById('cart-count').textContent = data.totalQuantity;
+                    }
+                })
+                .catch(err => console.error('Failed to load cart count:', err));
+        }
+
+        function logout() {
+            window.location.href = '/TapFoods/logout';
+        }
+    </script>
+</body>
+</html>

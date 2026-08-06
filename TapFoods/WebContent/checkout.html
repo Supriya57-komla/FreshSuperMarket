@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap Foods — Checkout & Payment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff5e36;
+            --primary-hover: #e04822;
+            --primary-gradient: linear-gradient(135deg, #ff5e36 0%, #f43f5e 100%);
+            --accent: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #0d0914 0%, #230d21 40%, #1a102f 75%, #09131a 100%);
+            --card-bg: rgba(26, 20, 39, 0.75);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #a1a1aa;
+            --input-bg: rgba(15, 11, 25, 0.65);
+            --success: #10b981;
+            --danger: #f43f5e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 1rem;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .avatar-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .nav-btn {
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+        }
+
+        .page-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f43f5e 50%, #ff5e36 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Sections */
+        .checkout-section {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+            color: #fff;
+        }
+
+        .section-header span {
+            background: rgba(255, 94, 54, 0.15);
+            color: var(--primary);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.825rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 0.85rem 1.1rem;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 94, 54, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        /* Promo Coupons Box */
+        .coupon-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .coupon-chip {
+            background: rgba(255, 94, 54, 0.1);
+            border: 1px dashed var(--primary);
+            color: var(--primary);
+            padding: 0.4rem 0.85rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .coupon-chip:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .coupon-input-group {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-apply-coupon {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0 1.25rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-apply-coupon:hover {
+            transform: scale(1.03);
+        }
+
+        /* Payment Option Grid */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .payment-card {
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .payment-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(15, 11, 25, 0.85);
+        }
+
+        .payment-card.active {
+            border-color: var(--primary);
+            background: rgba(255, 94, 54, 0.12);
+        }
+
+        .payment-card input[type="radio"] {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+        }
+
+        .payment-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .payment-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .payment-desc {
+            font-size: 0.775rem;
+            color: var(--text-muted);
+        }
+
+        .payment-details-box {
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        /* Order Summary Box */
+        .summary-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 1.75rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-items-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 1.25rem;
+            padding-right: 0.5rem;
+        }
+
+        .summary-item-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            margin-bottom: 0.65rem;
+            color: #cbd5e1;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.85rem;
+            font-size: 0.925rem;
+            color: #cbd5e1;
+        }
+
+        .discount-row {
+            color: var(--success) !important;
+            font-weight: 700;
+        }
+
+        .summary-total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .btn-pay {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            padding: 1rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 1.5rem;
+            box-shadow: 0 8px 20px rgba(255, 94, 54, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(255, 94, 54, 0.35);
+        }
+
+        /* USER PROFILE MODAL */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 9, 20, 0.75); backdrop-filter: blur(10px);
+            z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem;
+        }
+
+        .modal-card {
+            background: rgba(26, 20, 39, 0.95); border: 1px solid var(--border-color);
+            border-radius: 28px; width: 100%; max-width: 480px; padding: 2.25rem; position: relative;
+        }
+
+        .modal-close {
+            position: absolute; top: 1.25rem; right: 1.25rem; background: rgba(255, 255, 255, 0.06);
+            border: none; color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+        }
+
+        .profile-header { text-align: center; margin-bottom: 1.75rem; }
+        .profile-avatar-big {
+            width: 72px; height: 72px; border-radius: 50%; background: var(--primary-gradient); color: white;
+            display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;
+        }
+        .profile-name { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff; }
+        .profile-role-tag {
+            display: inline-block; background: rgba(255, 94, 54, 0.15); color: var(--primary);
+            border: 1px solid rgba(255, 94, 54, 0.3); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-top: 0.35rem;
+        }
+        .profile-details-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
+        .profile-field { background: rgba(15, 11, 25, 0.6); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.85rem 1.1rem; }
+        .profile-field-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .profile-field-value { font-size: 0.95rem; font-weight: 600; color: #fff; }
+        .btn-modal-logout { width: 100%; background: var(--danger); color: white; border: none; border-radius: 14px; padding: 0.85rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="home.html" class="navbar-brand">
+            <span>Tap</span>Foods 🔥
+        </a>
+        <div class="nav-actions">
+            <div id="nav-user-widget">
+                <a href="index.html" style="color:#fff; text-decoration:none; font-weight:600;">Sign In</a>
+            </div>
+            <a href="cart.html" class="nav-btn">🛒 Back to Cart</a>
+            <a href="orders.html" class="nav-btn">📋 Orders</a>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <h2 class="page-title">Checkout & Payment</h2>
+
+        <div id="checkout-content" class="checkout-layout">
+            <!-- Left Side: Forms -->
+            <div>
+                <!-- Section 1: Delivery Address -->
+                <div class="checkout-section">
+                    <div class="section-header">
+                        <span>1</span> Delivery Location
+                    </div>
+                    <div class="form-group">
+                        <label for="delivery-address">Street Address</label>
+                        <textarea id="delivery-address" class="form-control" placeholder="House/Flat No., Street Name, Area, City" required>123 Main Street, Indiranagar, Bangalore - 560038</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-phone">Contact Phone Number</label>
+                        <input type="tel" id="contact-phone" class="form-control" value="+91 98765 43210" placeholder="+91 10-digit mobile number" required>
+                    </div>
+                </div>
+
+                <!-- Section 2: Promo Code / Coupon -->
+                <div class="checkout-section">
+                    <div class="section-header">
+                        <span>2</span> Promo Code & Coupons
+                    </div>
+
+                    <div class="coupon-chips">
+                        <span class="coupon-chip" onclick="applyCouponCode('TAPFOODS20')">🏷️ TAPFOODS20 (20% OFF)</span>
+                        <span class="coupon-chip" onclick="applyCouponCode('WELCOME50')">🎁 WELCOME50 (₹50 OFF)</span>
+                        <span class="coupon-chip" onclick="applyCouponCode('FREEDEL')">🚚 FREEDEL (Free Delivery)</span>
+                    </div>
+
+                    <div class="coupon-input-group">
+                        <input type="text" id="coupon-code" class="form-control" placeholder="Enter promo code (e.g. TAPFOODS20)" style="text-transform: uppercase;">
+                        <button class="btn-apply-coupon" onclick="validateAndApplyCoupon()">Apply</button>
+                    </div>
+                    <div id="coupon-message" style="margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600;"></div>
+                </div>
+
+                <!-- Section 3: Payment Method -->
+                <div class="checkout-section">
+                    <div class="section-header">
+                        <span>3</span> Payment Method
+                    </div>
+                    
+                    <div class="payment-options">
+                        <label class="payment-card active" onclick="selectPayment('UPI')">
+                            <input type="radio" name="paymentMethod" value="UPI" checked>
+                            <div class="payment-info">
+                                <span class="payment-name">⚡ Instant UPI</span>
+                                <span class="payment-desc">GPay, PhonePe, Paytm</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-card" onclick="selectPayment('Credit Card')">
+                            <input type="radio" name="paymentMethod" value="Credit Card">
+                            <div class="payment-info">
+                                <span class="payment-name">💳 Credit / Debit Card</span>
+                                <span class="payment-desc">Visa, MasterCard, RuPay</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-card" onclick="selectPayment('Net Banking')">
+                            <input type="radio" name="paymentMethod" value="Net Banking">
+                            <div class="payment-info">
+                                <span class="payment-name">🏛️ Net Banking</span>
+                                <span class="payment-desc">All major Indian banks</span>
+                            </div>
+                        </label>
+
+                        <label class="payment-card" onclick="selectPayment('Cash on Delivery')">
+                            <input type="radio" name="paymentMethod" value="Cash on Delivery">
+                            <div class="payment-info">
+                                <span class="payment-name">💵 Cash on Delivery</span>
+                                <span class="payment-desc">Pay upon receiving food</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="payment-details-box" class="payment-details-box">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Order Summary -->
+            <div>
+                <div class="summary-card">
+                    <h3 class="summary-title">Order Summary</h3>
+                    
+                    <div id="summary-items" class="summary-items-list">
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <span id="summary-delivery">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes & GST (5%)</span>
+                        <span id="summary-tax">₹0.00</span>
+                    </div>
+                    <div id="discount-summary-row" class="summary-row discount-row" style="display: none;">
+                        <span>Discount Applied</span>
+                        <span id="summary-discount">-₹0.00</span>
+                    </div>
+                    <div class="summary-total-row">
+                        <span>Total Payable</span>
+                        <span id="summary-grandtotal">₹0.00</span>
+                    </div>
+
+                    <button id="btn-place-order" onclick="processOrder()" class="btn-checkout btn-pay">
+                        🔒 Pay & Confirm Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="modal-overlay" onclick="closeProfileModalOnOverlay(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            <div class="profile-header">
+                <div id="modal-avatar" class="profile-avatar-big">U</div>
+                <h3 id="modal-username" class="profile-name">User Account</h3>
+                <span id="modal-role" class="profile-role-tag">Customer</span>
+            </div>
+            <div class="profile-details-grid">
+                <div class="profile-field">
+                    <div class="profile-field-label">Email Address</div>
+                    <div id="modal-email" class="profile-field-value">user@example.com</div>
+                </div>
+                <div class="profile-field">
+                    <div class="profile-field-label">Saved Delivery Address</div>
+                    <div id="modal-address" class="profile-field-value">Address details</div>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn-modal-logout">Sign Out</button>
+        </div>
+    </div>
+
+    <script>
+        let currentCart = null;
+        let selectedMode = 'UPI';
+        let currentProfile = null;
+        let appliedCouponCode = '';
+        let discountAmount = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchUserProfile();
+            fetchCartDetails();
+            renderPaymentDetails('UPI');
+        });
+
+        function fetchUserProfile() {
+            fetch('/TapFoods/profile')
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        currentProfile = data;
+                        renderUserNavWidget(data);
+                        if (data.address) {
+                            document.getElementById('delivery-address').value = data.address;
+                        }
+                    }
+                })
+                .catch(err => console.log('Profile fetch error:', err));
+        }
+
+        function renderUserNavWidget(user) {
+            const container = document.getElementById('nav-user-widget');
+            const initial = user.username ? user.username.charAt(0).toUpperCase() : 'U';
+            container.innerHTML = `
+                <div class="user-profile-btn" onclick="openProfileModal()">
+                    <div class="avatar-circle">${initial}</div>
+                    <span>${user.username}</span>
+                </div>
+            `;
+            document.getElementById('modal-avatar').textContent = initial;
+            document.getElementById('modal-username').textContent = user.username;
+            document.getElementById('modal-email').textContent = user.email;
+            document.getElementById('modal-address').textContent = user.address || 'No address saved.';
+            document.getElementById('modal-role').textContent = user.role || 'Customer';
+        }
+
+        function openProfileModal() {
+            if (currentProfile) document.getElementById('profile-modal').style.display = 'flex';
+            else window.location.href = 'index.html';
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+
+        function closeProfileModalOnOverlay(e) {
+            if (e.target.id === 'profile-modal') closeProfileModal();
+        }
+
+        function fetchCartDetails() {
+            fetch('/TapFoods/cart')
+                .then(res => {
+                    if (res.status === 401) {
+                        window.location.href = 'index.html?error=unauthorized';
+                        return null;
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    if (!data || !data.items || data.items.length === 0) {
+                        window.location.href = 'cart.html';
+                        return;
+                    }
+                    currentCart = data;
+                    renderSummary(data);
+                })
+                .catch(err => console.error('Error fetching cart:', err));
+        }
+
+        function renderSummary(cartData) {
+            const itemsList = document.getElementById('summary-items');
+            itemsList.innerHTML = '';
+
+            cartData.items.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'summary-item-row';
+                row.innerHTML = `
+                    <span>${item.itemName} × ${item.quantity}</span>
+                    <span>₹${item.itemTotal.toFixed(2)}</span>
+                `;
+                itemsList.appendChild(row);
+            });
+
+            const subtotal = cartData.grandTotal;
+            let deliveryFee = subtotal > 500 ? 0 : 40;
+            
+            if (appliedCouponCode === 'FREEDEL') {
+                deliveryFee = 0;
+            }
+
+            const tax = Math.round(subtotal * 0.05);
+
+            if (appliedCouponCode === 'TAPFOODS20') {
+                discountAmount = Math.min(150, Math.round(subtotal * 0.20));
+            } else if (appliedCouponCode === 'WELCOME50') {
+                discountAmount = 50;
+            } else if (appliedCouponCode === 'FREEDEL') {
+                discountAmount = subtotal > 500 ? 0 : 40;
+            } else {
+                discountAmount = 0;
+            }
+
+            const grandTotal = Math.max(0, subtotal + deliveryFee + tax - discountAmount);
+
+            document.getElementById('summary-subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+            document.getElementById('summary-delivery').innerHTML = deliveryFee === 0 ? '<strong style="color:#34d399">FREE</strong>' : `₹${deliveryFee.toFixed(2)}`;
+            document.getElementById('summary-tax').textContent = `₹${tax.toFixed(2)}`;
+            
+            const discRow = document.getElementById('discount-summary-row');
+            if (discountAmount > 0) {
+                discRow.style.display = 'flex';
+                document.getElementById('summary-discount').textContent = `-₹${discountAmount.toFixed(2)}`;
+            } else {
+                discRow.style.display = 'none';
+            }
+
+            document.getElementById('summary-grandtotal').textContent = `₹${grandTotal.toFixed(2)}`;
+        }
+
+        function applyCouponCode(code) {
+            document.getElementById('coupon-code').value = code;
+            validateAndApplyCoupon();
+        }
+
+        function validateAndApplyCoupon() {
+            const input = document.getElementById('coupon-code').value.trim().toUpperCase();
+            const msg = document.getElementById('coupon-message');
+
+            if (input === 'TAPFOODS20') {
+                appliedCouponCode = 'TAPFOODS20';
+                msg.style.color = '#34d399';
+                msg.textContent = '🎉 Coupon TAPFOODS20 applied! 20% discount added.';
+            } else if (input === 'WELCOME50') {
+                appliedCouponCode = 'WELCOME50';
+                msg.style.color = '#34d399';
+                msg.textContent = '🎉 Coupon WELCOME50 applied! Flat ₹50 OFF.';
+            } else if (input === 'FREEDEL') {
+                appliedCouponCode = 'FREEDEL';
+                msg.style.color = '#34d399';
+                msg.textContent = '🚚 Coupon FREEDEL applied! Free Delivery unlocked.';
+            } else {
+                appliedCouponCode = '';
+                msg.style.color = '#f87171';
+                msg.textContent = '⚠️ Invalid promo code. Try TAPFOODS20 or WELCOME50.';
+            }
+
+            if (currentCart) renderSummary(currentCart);
+        }
+
+        function selectPayment(mode) {
+            selectedMode = mode;
+            const cards = document.querySelectorAll('.payment-card');
+            cards.forEach(card => {
+                const radio = card.querySelector('input');
+                if (radio.value === mode) {
+                    card.classList.add('active');
+                    radio.checked = true;
+                } else {
+                    card.classList.remove('active');
+                }
+            });
+            renderPaymentDetails(mode);
+        }
+
+        function renderPaymentDetails(mode) {
+            const box = document.getElementById('payment-details-box');
+            if (mode === 'UPI') {
+                box.innerHTML = `
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="upi-id">Virtual Payment Address (VPA / UPI ID)</label>
+                        <input type="text" id="upi-id" class="form-control" placeholder="e.g. mobile@upi or username@okicici" value="tapfoods@okaxis">
+                    </div>
+                `;
+            } else if (mode === 'Credit Card') {
+                box.innerHTML = `
+                    <div class="form-group">
+                        <label for="card-num">Card Number</label>
+                        <input type="text" id="card-num" class="form-control" placeholder="4532 •••• •••• 8910" value="4532 8912 3456 8910">
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="card-exp">Expiry (MM/YY)</label>
+                            <input type="text" id="card-exp" class="form-control" placeholder="08/28" value="12/28">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="card-cvv">CVV</label>
+                            <input type="password" id="card-cvv" class="form-control" placeholder="•••" value="123">
+                        </div>
+                    </div>
+                `;
+            } else if (mode === 'Net Banking') {
+                box.innerHTML = `
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="bank-select">Choose Bank</label>
+                        <select id="bank-select" class="form-control">
+                            <option>HDFC Bank</option>
+                            <option>State Bank of India (SBI)</option>
+                            <option>ICICI Bank</option>
+                            <option>Axis Bank</option>
+                        </select>
+                    </div>
+                `;
+            } else {
+                box.innerHTML = `
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        💡 Cash / Pay on delivery via UPI QR code available when your delivery agent arrives.
+                    </p>
+                `;
+            }
+        }
+
+        function processOrder() {
+            const btn = document.getElementById('btn-place-order');
+            const address = document.getElementById('delivery-address').value.trim();
+
+            if (!address) {
+                alert('Please provide a valid delivery address.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '⏳ Processing Payment...';
+
+            fetch('/TapFoods/checkout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({
+                    paymentMode: selectedMode,
+                    deliveryAddress: address,
+                    appliedCoupon: appliedCouponCode,
+                    discountAmount: discountAmount
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    window.location.href = `order_success.html?orderId=${data.orderId}&paymentMode=${encodeURIComponent(data.paymentMode)}&total=${data.totalAmount}&coupon=${appliedCouponCode}`;
+                } else {
+                    alert('Order failed: ' + (data.message || 'Unknown error'));
+                    btn.disabled = false;
+                    btn.innerHTML = '🔒 Pay & Confirm Order';
+                }
+            })
+            .catch(err => {
+                console.error('Error placing order:', err);
+                alert('An error occurred while communicating with server.');
+                btn.disabled = false;
+                btn.innerHTML = '🔒 Pay & Confirm Order';
+            });
+        }
+
+        function logout() {
+            window.location.href = '/TapFoods/logout';
+        }
+    </script>
+</body>
+</html>

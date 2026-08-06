@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap Foods — Sweet Desserts Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f43f5e;
+            --primary-hover: #e11d48;
+            --primary-gradient: linear-gradient(135deg, #f43f5e 0%, #ff5e36 100%);
+            --accent: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #0d0914 0%, #29091e 40%, #1a102f 75%, #09131a 100%);
+            --card-bg: rgba(26, 20, 39, 0.75);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #a1a1aa;
+            --input-bg: rgba(15, 11, 25, 0.65);
+            --success: #10b981;
+            --danger: #f43f5e;
+            --star-color: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand span {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 1rem;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .avatar-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .nav-btn {
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .cart-badge {
+            background: rgba(244, 63, 94, 0.12);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            position: relative;
+            padding: 4rem 2rem 3rem;
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(244, 63, 94, 0.15);
+            border-radius: 50%;
+            filter: blur(100px);
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: -1;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(244, 63, 94, 0.1);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            color: var(--primary);
+            padding: 0.4rem 1.1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #ffffff 0%, #f43f5e 50%, #fbbf24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Desserts Grid */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .dessert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Dessert Card */
+        .dessert-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dessert-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(244, 63, 94, 0.2);
+            border-color: rgba(244, 63, 94, 0.4);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            background: #181124;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .dessert-card:hover .card-img {
+            transform: scale(1.08);
+        }
+
+        .sweet-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(13, 9, 20, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 0.35rem 0.75rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: #fff;
+        }
+
+        .restaurant-name {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .item-price {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .btn-view-dish {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.6rem 1.2rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(244, 63, 94, 0.25);
+        }
+
+        .btn-view-dish:hover {
+            transform: scale(1.03);
+        }
+
+        /* PROFILE MODAL */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(13, 9, 20, 0.75); backdrop-filter: blur(10px);
+            z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .modal-card {
+            background: rgba(26, 20, 39, 0.95); border: 1px solid var(--border-color);
+            border-radius: 28px; width: 100%; max-width: 480px; padding: 2.25rem; position: relative;
+        }
+        .modal-close {
+            position: absolute; top: 1.25rem; right: 1.25rem; background: rgba(255, 255, 255, 0.06);
+            border: none; color: var(--text-muted); width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+        }
+        .profile-header { text-align: center; margin-bottom: 1.75rem; }
+        .profile-avatar-big {
+            width: 72px; height: 72px; border-radius: 50%; background: var(--primary-gradient); color: white;
+            display: inline-flex; align-items: center; justify-content: center; font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem;
+        }
+        .profile-name { font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800; color: #fff; }
+        .profile-role-tag {
+            display: inline-block; background: rgba(244, 63, 94, 0.15); color: var(--primary);
+            border: 1px solid rgba(244, 63, 94, 0.3); padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; margin-top: 0.35rem;
+        }
+        .profile-details-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
+        .profile-field { background: rgba(15, 11, 25, 0.6); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.85rem 1.1rem; }
+        .profile-field-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+        .profile-field-value { font-size: 0.95rem; font-weight: 600; color: #fff; }
+        .btn-modal-logout { width: 100%; background: var(--danger); color: white; border: none; border-radius: 14px; padding: 0.85rem; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+
+        /* Spinner */
+        .loading-state {
+            display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 0; grid-column: 1 / -1;
+        }
+        .spinner {
+            width: 45px; height: 45px; border: 4px solid rgba(255, 255, 255, 0.1); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <a href="home.html" class="navbar-brand">
+            <span>Tap</span>Foods 🔥
+        </a>
+        <div class="nav-actions">
+            <div id="nav-user-widget">
+                <a href="index.html" style="color:#fff; text-decoration:none; font-weight:600;">Sign In</a>
+            </div>
+            <a href="home.html" class="nav-btn">🍽️ All Restaurants</a>
+            <a href="orders.html" class="nav-btn">📋 Orders</a>
+            <a href="cart.html" class="nav-btn cart-badge">
+                <span>🛒</span> Cart (<span id="cart-count">0</span>)
+            </a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-pill">
+            <span>🍰 Gourmet Desserts & Sweet Delights</span>
+        </div>
+        <h1>Indulge in Pure Sweet Heaven.</h1>
+        <p>From warm molten chocolate lava cakes to traditional Royal Shahi Tukda & artisan ice creams, satisfy your sweet tooth instantly.</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div id="dessert-grid" class="dessert-grid">
+            <div class="loading-state">
+                <div class="spinner"></div>
+                <p>Fetching sweet treats for you...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="modal-overlay" onclick="closeProfileModalOnOverlay(event)">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeProfileModal()">✕</button>
+            <div class="profile-header">
+                <div id="modal-avatar" class="profile-avatar-big">U</div>
+                <h3 id="modal-username" class="profile-name">User Account</h3>
+                <span id="modal-role" class="profile-role-tag">Customer</span>
+            </div>
+            <div class="profile-details-grid">
+                <div class="profile-field">
+                    <div class="profile-field-label">Email Address</div>
+                    <div id="modal-email" class="profile-field-value">user@example.com</div>
+                </div>
+                <div class="profile-field">
+                    <div class="profile-field-label">Saved Delivery Address</div>
+                    <div id="modal-address" class="profile-field-value">Address details</div>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn-modal-logout">Sign Out</button>
+        </div>
+    </div>
+
+    <script>
+        let currentProfile = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchUserProfile();
+            fetchDesserts();
+            updateCartBadge();
+        });
+
+        function fetchUserProfile() {
+            fetch('/TapFoods/profile')
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.status === 'success') {
+                        currentProfile = data;
+                        renderUserNavWidget(data);
+                    }
+                })
+                .catch(err => console.log('Profile fetch error:', err));
+        }
+
+        function renderUserNavWidget(user) {
+            const container = document.getElementById('nav-user-widget');
+            const initial = user.username ? user.username.charAt(0).toUpperCase() : 'U';
+            container.innerHTML = `
+                <div class="user-profile-btn" onclick="openProfileModal()">
+                    <div class="avatar-circle">${initial}</div>
+                    <span>${user.username}</span>
+                </div>
+            `;
+            document.getElementById('modal-avatar').textContent = initial;
+            document.getElementById('modal-username').textContent = user.username;
+            document.getElementById('modal-email').textContent = user.email;
+            document.getElementById('modal-address').textContent = user.address || 'No address saved.';
+            document.getElementById('modal-role').textContent = user.role || 'Customer';
+        }
+
+        function openProfileModal() {
+            if (currentProfile) document.getElementById('profile-modal').style.display = 'flex';
+            else window.location.href = 'index.html';
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').style.display = 'none';
+        }
+
+        function closeProfileModalOnOverlay(e) {
+            if (e.target.id === 'profile-modal') closeProfileModal();
+        }
+
+        function fetchDesserts() {
+            fetch('/TapFoods/menu?category=desserts')
+                .then(res => {
+                    if (res.status === 401) {
+                        window.location.href = 'index.html?error=unauthorized';
+                        throw new Error('Unauthorized');
+                    }
+                    return res.json();
+                })
+                .then(data => renderDesserts(data))
+                .catch(err => {
+                    console.error('Error fetching desserts:', err);
+                    document.getElementById('dessert-grid').innerHTML = `
+                        <div class="loading-state">
+                            <p style="color: #f43f5e;">⚠️ Unable to load desserts.</p>
+                        </div>
+                    `;
+                });
+        }
+
+        function renderDesserts(items) {
+            const grid = document.getElementById('dessert-grid');
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                grid.innerHTML = `
+                    <div class="loading-state">
+                        <p>No desserts found currently available.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'dessert-card';
+                card.onclick = () => {
+                    window.location.href = `product.html?menuId=${item.menuId}`;
+                };
+
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${item.imagePath || 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop'}" alt="${item.itemName}" class="card-img" onerror="this.src='https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=600&auto=format&fit=crop'">
+                        <div class="sweet-badge">🍰 Sweet Delight</div>
+                    </div>
+                    <div class="card-body">
+                        <h4 class="card-title">${item.itemName}</h4>
+                        <div class="restaurant-name">📍 ${item.restaurantName}</div>
+                        <p class="card-desc">${item.description || 'Delicious gourmet dessert baked fresh.'}</p>
+                        <div class="card-footer">
+                            <span class="item-price">₹${item.price.toFixed(2)}</span>
+                            <button class="btn-view-dish">View & Order ➔</button>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        function updateCartBadge() {
+            fetch('/TapFoods/cart')
+                .then(res => res.ok ? res.json() : null)
+                .then(data => {
+                    if (data && data.totalQuantity !== undefined) {
+                        document.getElementById('cart-count').textContent = data.totalQuantity;
+                    }
+                })
+                .catch(err => console.error('Failed to load cart count:', err));
+        }
+
+        function logout() {
+            window.location.href = '/TapFoods/logout';
+        }
+    </script>
+</body>
+</html>

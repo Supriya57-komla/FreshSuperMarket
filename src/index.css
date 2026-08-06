@@ -16,48 +16,33 @@
 }
 
 @layer base {
-  :root {
-    --bg-primary: #f3f4f6;
-    --bg-secondary: #ffffff;
-    --text-primary: #111827;
-    --text-secondary: #4b5563;
-    --border-color: #e5e7eb;
-  }
-
-  .dark {
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --border-color: #334155;
-  }
-
   body {
-    background-color: #f9fafb;
-    color: #111827;
-    transition-property: color, background-color;
-    transition-duration: 200ms;
-  }
-
-  body.dark {
-    background-color: #0f172a;
+    background-color: #040508;
     color: #f8fafc;
+    overflow-x: hidden;
   }
+}
+
+/* Custom keyframes for smooth 3D floating animation */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
 
 /* Glassmorphism custom classes */
 .glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.dark .glass {
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 /* Scrollbar customizations */
@@ -71,27 +56,39 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #d1d5db; /* gray-300 */
+  background-color: #334155;
   border-radius: 9999px;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background-color: #334155; /* slate-700 */
-}
-
 ::-webkit-scrollbar-thumb:hover {
-  background-color: #9ca3af; /* gray-450 */
+  background-color: #475569;
 }
 
-.dark ::-webkit-scrollbar-thumb:hover {
-  background-color: #475569; /* slate-600 */
-}
-
-/* Hide default scrollbars for horizontal carousels */
+/* Hide default scrollbars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* PDF Print styles */
+@media print {
+  @page {
+    size: 16in 9in landscape;
+    margin: 0;
+  }
+  body {
+    background-color: #040508 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  header, nav, button, .pointer-events-auto {
+    display: none !important;
+  }
+  .page-break-after-always {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
 }

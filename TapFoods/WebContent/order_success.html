@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed — Tap Foods</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --success: #10b981;
+            --primary: #ff5e36;
+            --primary-hover: #e04822;
+            --primary-gradient: linear-gradient(135deg, #ff5e36 0%, #f43f5e 100%);
+            --accent: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #0d0914 0%, #230d21 40%, #1a102f 75%, #09131a 100%);
+            --card-bg: rgba(26, 20, 39, 0.75);
+            --border-color: rgba(255, 255, 255, 0.12);
+            --text-main: #f8fafc;
+            --text-muted: #a1a1aa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .success-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 2px solid var(--success);
+            color: var(--success);
+            border-radius: 50%;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(16, 185, 129, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* LIVE ORDER STATUS STEPPER */
+        .stepper-container {
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .stepper-bar-bg {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1;
+        }
+
+        .stepper-bar-fill {
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            height: 4px;
+            background: var(--primary-gradient);
+            z-index: 1;
+            width: 33%;
+            transition: width 0.8s ease;
+        }
+
+        .stepper-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            width: 25%;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #181124;
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--text-muted);
+            transition: all 0.4s;
+        }
+
+        .step-node.completed .step-circle {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .step-node.active .step-circle {
+            background: var(--primary-gradient);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 94, 54, 0.5);
+        }
+
+        .step-label {
+            font-size: 0.775rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .step-node.active .step-label,
+        .step-node.completed .step-label {
+            color: #fff;
+        }
+
+        /* Countdown Box */
+        .timer-box {
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1rem;
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .timer-text {
+            text-align: left;
+        }
+
+        .timer-title {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .timer-status {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #34d399;
+        }
+
+        .timer-display {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.05em;
+        }
+
+        .order-meta-box {
+            background: rgba(15, 11, 25, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 1.25rem;
+            margin-bottom: 1.75rem;
+            text-align: left;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-size: 0.925rem;
+        }
+
+        .meta-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .meta-label {
+            color: var(--text-muted);
+        }
+
+        .meta-value {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            width: 100%;
+            background: var(--primary-gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 14px;
+            padding: 0.95rem;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: transform 0.15s;
+            box-shadow: 0 8px 20px rgba(255, 94, 54, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            width: 100%;
+            background: transparent;
+            color: #cbd5e1;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            border-radius: 14px;
+            padding: 0.875rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <div class="success-icon">
+            <span style="font-size: 2.25rem;">✓</span>
+        </div>
+
+        <div class="header">
+            <h1>Order Confirmed!</h1>
+            <p>Your meal is being prepared with high care & hygiene.</p>
+        </div>
+
+        <!-- LIVE STEPPER STATUS -->
+        <div class="stepper-container">
+            <div class="stepper-bar-bg"></div>
+            <div id="stepper-fill" class="stepper-bar-fill"></div>
+
+            <div class="stepper-steps">
+                <div id="step-1" class="step-node completed">
+                    <div class="step-circle">✓</div>
+                    <span class="step-label">Placed</span>
+                </div>
+
+                <div id="step-2" class="step-node active">
+                    <div class="step-circle">👨‍🍳</div>
+                    <span class="step-label">Preparing</span>
+                </div>
+
+                <div id="step-3" class="step-node">
+                    <div class="step-circle">🛵</div>
+                    <span class="step-label">On Way</span>
+                </div>
+
+                <div id="step-4" class="step-node">
+                    <div class="step-circle">🎉</div>
+                    <span class="step-label">Delivered</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE TIMER BOX -->
+        <div class="timer-box">
+            <div class="timer-text">
+                <div class="timer-title">ESTIMATED DELIVERY</div>
+                <div id="status-text" class="timer-status">Kitchen Preparing Meal</div>
+            </div>
+            <div id="countdown-timer" class="timer-display">19:59</div>
+        </div>
+
+        <div class="order-meta-box">
+            <div class="meta-row">
+                <span class="meta-label">Order Reference:</span>
+                <span id="order-id" class="meta-value">#1001</span>
+            </div>
+            <div class="meta-row">
+                <span class="meta-label">Payment Method:</span>
+                <span id="payment-mode" class="meta-value">UPI</span>
+            </div>
+            <div class="meta-row">
+                <span class="meta-label">Total Amount Paid:</span>
+                <span id="total-amount" class="meta-value" style="color: var(--primary);">₹0.00</span>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="orders.html" class="btn-primary">View Order History</a>
+            <a href="home.html" class="btn-secondary">Back to TapFoods Home</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    let totalSeconds = 1200; // 20 mins countdown
+    let timerInterval = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const orderId = urlParams.get('orderId');
+        const paymentMode = urlParams.get('paymentMode');
+        const total = urlParams.get('total');
+
+        if (orderId) document.getElementById('order-id').textContent = `#${orderId}`;
+        if (paymentMode) document.getElementById('payment-mode').textContent = decodeURIComponent(paymentMode);
+        if (total) document.getElementById('total-amount').textContent = `₹${parseFloat(total).toFixed(2)}`;
+
+        startCountdownTimer();
+        simulateOrderStatusUpdates();
+    });
+
+    function startCountdownTimer() {
+        timerInterval = setInterval(() => {
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById('countdown-timer').textContent = "00:00";
+                return;
+            }
+            totalSeconds--;
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            document.getElementById('countdown-timer').textContent = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }, 1000);
+    }
+
+    function simulateOrderStatusUpdates() {
+        // Step 2: Kitchen preparing (at start)
+        // Step 3: Out for delivery (after 8s)
+        setTimeout(() => {
+            document.getElementById('stepper-fill').style.width = '66%';
+            document.getElementById('step-2').classList.remove('active');
+            document.getElementById('step-2').classList.add('completed');
+            document.getElementById('step-3').classList.add('active');
+            document.getElementById('status-text').textContent = '🛵 Rider Picked Up Food';
+        }, 8000);
+
+        // Step 4: Delivered (after 20s)
+        setTimeout(() => {
+            document.getElementById('stepper-fill').style.width = '100%';
+            document.getElementById('step-3').classList.remove('active');
+            document.getElementById('step-3').classList.add('completed');
+            document.getElementById('step-4').classList.add('completed');
+            document.getElementById('status-text').textContent = '🎉 Order Delivered!';
+            document.getElementById('countdown-timer').textContent = "Arrived!";
+        }, 20000);
+    }
+</script>
+
+</body>
+</html>

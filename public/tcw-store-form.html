@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCW Store Validation Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+  </style>
+</head>
+<body class="bg-white min-h-screen flex items-center justify-center p-4">
+
+  <div class="w-full max-w-md bg-white rounded-2xl border border-gray-200 shadow-xl overflow-hidden">
+    <!-- Header -->
+    <div class="p-6 text-center border-b border-gray-100 bg-white">
+      <div class="w-12 h-12 mx-auto mb-3 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center font-black text-xl shadow-sm border border-blue-100">
+        TCW
+      </div>
+      <h1 class="text-2xl font-bold text-gray-900">TCW Store Validation</h1>
+      <p class="text-xs text-gray-500 mt-1">Select your Store ID (TCW01 - TCW70) and enter the password</p>
+    </div>
+
+    <!-- Alert Box -->
+    <div id="alertBox" class="hidden mx-6 mt-4 p-3.5 text-xs font-semibold rounded-xl border"></div>
+
+    <!-- Form -->
+    <form id="storeForm" onsubmit="handleFormSubmit(event)" class="p-6 space-y-4 bg-white">
+      <div>
+        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Select Store ID</label>
+        <select id="storeSelect" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl text-sm font-semibold text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer">
+          <!-- JS will populate options TCW01 to TCW70 -->
+        </select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">Password</label>
+        <input type="password" id="passwordInput" placeholder="Enter store password" required class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl text-sm text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+      </div>
+
+      <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-md transition duration-200 cursor-pointer">
+        Verify Store Access
+      </button>
+    </form>
+
+    <div class="px-6 pb-6 text-center">
+      <span class="text-[11px] text-gray-400 font-mono">Team Cycle World Pvt Ltd • Security Portal</span>
+    </div>
+  </div>
+
+  <script>
+    const STORE_CREDENTIALS = {
+      "TCW01": "X7KPA", "TCW02": "M4QTR", "TCW03": "Z8NLP", "TCW04": "H5WXC", "TCW05": "R2JMV",
+      "TCW06": "B9QKF", "TCW07": "L3TYN", "TCW08": "P6DZR", "TCW09": "C8VHJ", "TCW10": "F2XLM",
+      "TCW11": "G7QWP", "TCW12": "N5KTR", "TCW13": "Y3BXC", "TCW14": "D8PLM", "TCW15": "T6VQN",
+      "TCW16": "J4HFK", "TCW17": "W9ZRC", "TCW18": "A5XTP", "TCW19": "U7LDM", "TCW20": "E3QNV",
+      "TCW21": "K8YFH", "TCW22": "V2MJP", "TCW23": "S6RXT", "TCW24": "Q4LWC", "TCW25": "I9PZN",
+      "TCW26": "O5DKR", "TCW27": "X3HVM", "TCW28": "B7QYT", "TCW29": "C2NLP", "TCW30": "M8WZF",
+      "TCW31": "T4KXJ", "TCW32": "L6RQP", "TCW33": "F9YDM", "TCW34": "Z5HNC", "TCW35": "J3VTR",
+      "TCW36": "P8QXL", "TCW37": "G2MKW", "TCW38": "D7LZF", "TCW39": "R5XHN", "TCW40": "U9CVP",
+      "TCW41": "H4QJM", "TCW42": "N6YTK", "TCW43": "W8RLP", "TCW44": "A3DXF", "TCW45": "E7ZQN",
+      "TCW46": "K5VMC", "TCW47": "O2TJR", "TCW48": "S9LPX", "TCW49": "Y4HWD", "TCW50": "I6QKF",
+      "TCW51": "X8JRM", "TCW52": "B3VTN", "TCW53": "C5PLQ", "TCW54": "M7YXF", "TCW55": "T2HWC",
+      "TCW56": "L9DKP", "TCW57": "F4ZRM", "TCW58": "G6QXT", "TCW59": "P3NVK", "TCW60": "D8LWF",
+      "TCW61": "R5YJP", "TCW62": "U2XHN", "TCW63": "J7QMC", "TCW64": "V9TRK", "TCW65": "Z4LPD",
+      "TCW66": "H6WQF", "TCW67": "N3XJT", "TCW68": "A8KRM", "TCW69": "E5VLP", "TCW70": "Q7YDN"
+    };
+
+    // Populate dropdown
+    const storeSelect = document.getElementById('storeSelect');
+    Object.keys(STORE_CREDENTIALS).forEach(storeId => {
+      const opt = document.createElement('option');
+      opt.value = storeId;
+      opt.textContent = `${storeId} (Team Cycle World Store ${storeId.replace('TCW', '')})`;
+      storeSelect.appendChild(opt);
+    });
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const storeId = storeSelect.value;
+      const pass = document.getElementById('passwordInput').value.trim();
+      const alertBox = document.getElementById('alertBox');
+
+      if (STORE_CREDENTIALS[storeId] && STORE_CREDENTIALS[storeId] === pass) {
+        alertBox.className = "mx-6 mt-4 p-3.5 text-xs font-semibold rounded-xl border bg-emerald-50 text-emerald-700 border-emerald-200";
+        alertBox.textContent = `✓ Success! Store ${storeId} verified. Redirecting to application...`;
+        alertBox.classList.remove('hidden');
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1200);
+      } else {
+        alertBox.className = "mx-6 mt-4 p-3.5 text-xs font-semibold rounded-xl border bg-red-50 text-red-700 border-red-200";
+        alertBox.textContent = `✕ Incorrect password for Store ${storeId}. Please check the credential sheet.`;
+        alertBox.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
