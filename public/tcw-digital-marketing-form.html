@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCW - Store Digital Marketing Implementation Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.95), rgba(2, 6, 23, 1));
+    }
+    .font-outfit { font-family: 'Outfit', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative overflow-x-hidden">
+
+  <!-- Transparent Glass Background Glow Overlay -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-sky-400/20 rounded-full blur-[120px]"></div>
+  </div>
+
+  <!-- Main Transparent Backdrop Blur Container with White Form Card -->
+  <div class="relative z-10 w-full max-w-2xl bg-slate-900/60 backdrop-blur-2xl p-4 sm:p-8 rounded-3xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+    
+    <!-- White Colour Google Form Container -->
+    <div class="w-full bg-white rounded-2xl border border-gray-100 shadow-xl overflow-hidden text-gray-900">
+      
+      <!-- Top Brand Header -->
+      <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 p-6 text-white text-center relative">
+        <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-mono font-bold tracking-wider mb-2 border border-white/20">
+          TEAM CYCLE WORLD PVT LTD
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black font-outfit uppercase tracking-tight">
+          Store Digital Marketing Implementation
+        </h1>
+        <p class="text-xs sm:text-sm text-blue-100 mt-1 font-medium">
+          Official Store Digital Campaign & Promotion Reporting Form
+        </p>
+      </div>
+
+      <!-- Alert Box -->
+      <div id="alertBox" class="hidden mx-6 mt-6 p-4 text-xs font-semibold rounded-xl border"></div>
+
+      <!-- White Form Fields -->
+      <form id="marketingForm" onsubmit="handleFormSubmission(event)" class="p-6 sm:p-8 space-y-6 bg-white">
+        
+        <!-- Step 1: Authentication -->
+        <div class="bg-gray-50 p-5 rounded-xl border border-gray-200 space-y-4">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-blue-600 flex items-center gap-1.5">
+            🔒 Store Authentication (PDF Verification)
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Store ID Select Dropdown -->
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                Select Store ID (TCW01 - TCW70) *
+              </label>
+              <select id="storeId" required class="w-full p-3 bg-white border border-gray-300 rounded-xl text-xs font-bold text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none cursor-pointer">
+                <!-- JS Populated TCW01 to TCW70 -->
+              </select>
+            </div>
+
+            <!-- Store Security Password Input -->
+            <div>
+              <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                Store Security Password *
+              </label>
+              <input type="password" id="password" placeholder="Enter store password..." required class="w-full p-3 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Form Details -->
+        <div class="space-y-4">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-gray-700">
+            📢 Campaign Details
+          </h2>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Store Manager Name *</label>
+            <input type="text" id="managerName" placeholder="e.g. Rajesh Kumar" required class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl text-xs text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Digital Marketing Channel *</label>
+            <select id="channel" class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl text-xs text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              <option>Meta Ads (Facebook & Instagram Local Hyper-Targeting)</option>
+              <option>Google My Business & Maps Local SEO Setup</option>
+              <option>WhatsApp Business Broadcast & Offers Campaign</option>
+              <option>Local Influencer & Cycling Community Ride Event</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Campaign Budget Spent (₹) *</label>
+              <input type="number" id="budget" placeholder="e.g. 5000" required class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl text-xs text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Estimated Lead Inquiries *</label>
+              <input type="number" id="leads" placeholder="e.g. 45" required class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl text-xs text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Campaign Implementation Notes</label>
+            <textarea id="notes" rows="3" placeholder="Provide additional marketing details or promotion links..." class="w-full p-3 bg-gray-50 border border-gray-300 rounded-xl text-xs text-gray-900 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="w-full py-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-600 hover:opacity-95 text-white font-black text-sm uppercase tracking-wider rounded-xl shadow-lg transition duration-200 cursor-pointer">
+          Validate Credentials & Submit Marketing Form
+        </button>
+      </form>
+
+      <!-- Footer -->
+      <div class="p-4 bg-gray-50 border-t border-gray-100 text-center">
+        <span class="text-[11px] text-gray-400 font-mono">Team Cycle World • White Theme Google Form Verification Portal</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TCW_PASSWORDS = {
+      "TCW01": "X7KPA", "TCW02": "M4QTR", "TCW03": "Z8NLP", "TCW04": "H5WXC", "TCW05": "R2JMV",
+      "TCW06": "B9QKF", "TCW07": "L3TYN", "TCW08": "P6DZR", "TCW09": "C8VHJ", "TCW10": "F2XLM",
+      "TCW11": "G7QWP", "TCW12": "N5KTR", "TCW13": "Y3BXC", "TCW14": "D8PLM", "TCW15": "T6VQN",
+      "TCW16": "J4HFK", "TCW17": "W9ZRC", "TCW18": "A5XTP", "TCW19": "U7LDM", "TCW20": "E3QNV",
+      "TCW21": "K8YFH", "TCW22": "V2MJP", "TCW23": "S6RXT", "TCW24": "Q4LWC", "TCW25": "I9PZN",
+      "TCW26": "O5DKR", "TCW27": "X3HVM", "TCW28": "B7QYT", "TCW29": "C2NLP", "TCW30": "M8WZF",
+      "TCW31": "T4KXJ", "TCW32": "L6RQP", "TCW33": "F9YDM", "TCW34": "Z5HNC", "TCW35": "J3VTR",
+      "TCW36": "P8QXL", "TCW37": "G2MKW", "TCW38": "D7LZF", "TCW39": "R5XHN", "TCW40": "U9CVP",
+      "TCW41": "H4QJM", "TCW42": "N6YTK", "TCW43": "W8RLP", "TCW44": "A3DXF", "TCW45": "E7ZQN",
+      "TCW46": "K5VMC", "TCW47": "O2TJR", "TCW48": "S9LPX", "TCW49": "Y4HWD", "TCW50": "I6QKF",
+      "TCW51": "X8JRM", "TCW52": "B3VTN", "TCW53": "C5PLQ", "TCW54": "M7YXF", "TCW55": "T2HWC",
+      "TCW56": "L9DKP", "TCW57": "F4ZRM", "TCW58": "G6QXT", "TCW59": "P3NVK", "TCW60": "D8LWF",
+      "TCW61": "R5YJP", "TCW62": "U2XHN", "TCW63": "J7QMC", "TCW64": "V9TRK", "TCW65": "Z4LPD",
+      "TCW66": "H6WQF", "TCW67": "N3XJT", "TCW68": "A8KRM", "TCW69": "E5VLP", "TCW70": "Q7YDN"
+    };
+
+    // Populate dropdown
+    const select = document.getElementById('storeId');
+    Object.keys(TCW_PASSWORDS).forEach(id => {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = `${id} (TCW Store ${id.replace('TCW', '')})`;
+      select.appendChild(opt);
+    });
+
+    function handleFormSubmission(e) {
+      e.preventDefault();
+      const storeId = select.value;
+      const pass = document.getElementById('password').value.trim();
+      const alertBox = document.getElementById('alertBox');
+
+      // REAL-TIME FRONTEND PASSWORD VALIDATION
+      if (TCW_PASSWORDS[storeId] && TCW_PASSWORDS[storeId] === pass) {
+        alertBox.className = "mx-6 mt-6 p-4 text-xs font-semibold rounded-xl border bg-emerald-50 text-emerald-700 border-emerald-200";
+        alertBox.textContent = `✓ Validation Passed! Store Digital Marketing Implementation submitted for Store ${storeId}.`;
+        alertBox.classList.remove('hidden');
+        document.getElementById('password').value = '';
+      } else {
+        alertBox.className = "mx-6 mt-6 p-4 text-xs font-semibold rounded-xl border bg-red-50 text-red-700 border-red-200";
+        alertBox.textContent = `✕ Incorrect Password for Store ${storeId}. Please check the TCW PDF credential sheet.`;
+        alertBox.classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>
