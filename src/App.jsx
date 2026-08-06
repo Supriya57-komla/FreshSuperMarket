@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 
 import StoreAccessForm from './components/StoreAccessForm';
+import StoreOperationsForms from './components/StoreOperationsForms';
 
 export default function App() {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
@@ -28,6 +29,12 @@ export default function App() {
   const [showNotes, setShowNotes] = useState(false);
   const [showGridDrawer, setShowGridDrawer] = useState(false);
   const [verifiedStore, setVerifiedStore] = useState(null);
+  const [viewMode, setViewMode] = useState(() => {
+    const p = window.location.pathname.toLowerCase();
+    const s = window.location.search.toLowerCase();
+    if (p.includes('operations') || p.includes('ops') || s.includes('ops')) return 'operations';
+    return 'presentation';
+  });
 
   // Check if print mode query parameter is active
   const isPrintMode = new URLSearchParams(window.location.search).get('print') === 'true';
@@ -107,7 +114,7 @@ export default function App() {
             isRevealing ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
           }`}
         >
-          <div className="relative z-10 max-w-xl w-full text-center space-y-6 my-auto animate-in fade-in zoom-in duration-500">
+          <div className="relative z-10 max-w-2xl w-full text-center space-y-4 my-auto animate-in fade-in zoom-in duration-500">
             {/* Glowing Logo Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 backdrop-blur-md shadow-[0_0_20px_rgba(56,189,248,0.2)]">
               <Sparkles className="w-4 h-4 text-sky-400 animate-pulse" />
@@ -116,16 +123,36 @@ export default function App() {
               </span>
             </div>
 
-            {/* Title */}
-            <h1 className="text-3xl md:text-5xl font-black text-white tracking-tight uppercase leading-tight">
-              AUTHORIZED STORE <br />
-              <span className="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-400 bg-clip-text text-transparent">
-                ACCESS & VERIFICATION
-              </span>
-            </h1>
+            {/* Mode Switcher Buttons */}
+            <div className="flex justify-center gap-3 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800 max-w-md mx-auto">
+              <button
+                onClick={() => setViewMode('presentation')}
+                className={`flex-1 py-2 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  viewMode === 'presentation'
+                    ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Store Access Gate
+              </button>
+              <button
+                onClick={() => setViewMode('operations')}
+                className={`flex-1 py-2 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  viewMode === 'operations'
+                    ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                Digital Marketing & Operations Forms
+              </button>
+            </div>
 
-            {/* White-background Store Access Form */}
-            <StoreAccessForm onVerified={handleStoreVerified} />
+            {/* Render Store Access Form OR Operations Forms */}
+            {viewMode === 'operations' ? (
+              <StoreOperationsForms />
+            ) : (
+              <StoreAccessForm onVerified={handleStoreVerified} />
+            )}
 
             <div className="pt-4 border-t border-slate-800/80 flex items-center justify-center gap-6 text-xs font-mono text-slate-500">
               <span>• 70 TCW Stores Supported</span>
