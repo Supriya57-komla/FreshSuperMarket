@@ -2,8 +2,39 @@
   publish = "dist"
   command = "npm run build"
 
+# Serve static HTML files directly
+[[redirects]]
+  from = "/tcw-digital-marketing-form.html"
+  to = "/tcw-digital-marketing-form.html"
+  status = 200
+
+[[redirects]]
+  from = "/tcw-daily-update-form.html"
+  to = "/tcw-daily-update-form.html"
+  status = 200
+
+[[redirects]]
+  from = "/tcw-store-operations-form.html"
+  to = "/tcw-store-operations-form.html"
+  status = 200
+
+[[redirects]]
+  from = "/tcw-forms-portal.html"
+  to = "/tcw-forms-portal.html"
+  status = 200
+
+[[redirects]]
+  from = "/tcw-operations-forms.html"
+  to = "/tcw-operations-forms.html"
+  status = 200
+
+[[redirects]]
+  from = "/tcw-store-form.html"
+  to = "/tcw-store-form.html"
+  status = 200
+
+# SPA fallback only for other client-side routes
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
-  force = false

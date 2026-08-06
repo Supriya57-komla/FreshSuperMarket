@@ -1,27 +1,38 @@
-plugins = []
-headers = []
-redirects = []
-
-[functions]
-
-[functions."*"]
-
 [build]
-publish = "dist"
-publishOrigin = "ui"
-commandOrigin = "ui"
-command = "npm run build"
+  publish = "dist"
+  command = "npm run build"
 
-[build.environment]
+[[redirects]]
+  from = "/tcw-digital-marketing-form.html"
+  to = "/tcw-digital-marketing-form.html"
+  status = 200
 
-[build.processing]
+[[redirects]]
+  from = "/tcw-daily-update-form.html"
+  to = "/tcw-daily-update-form.html"
+  status = 200
 
-[build.processing.css]
+[[redirects]]
+  from = "/tcw-store-operations-form.html"
+  to = "/tcw-store-operations-form.html"
+  status = 200
 
-[build.processing.html]
+[[redirects]]
+  from = "/tcw-forms-portal.html"
+  to = "/tcw-forms-portal.html"
+  status = 200
 
-[build.processing.images]
+[[redirects]]
+  from = "/tcw-operations-forms.html"
+  to = "/tcw-operations-forms.html"
+  status = 200
 
-[build.processing.js]
+[[redirects]]
+  from = "/tcw-store-form.html"
+  to = "/tcw-store-form.html"
+  status = 200
 
-[build.services]
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
